@@ -8,6 +8,13 @@ string readLine(string input) {
     return uInput;
 }
 
+void point1();
+void point2();
+void point3a();
+void point3b();
+void point4a();
+void point4b();
+
 string storyPoints[] = {
     "You go ghost hunting and end up at a house where a lady reported her cat was acting weird.",
     "You see movement at the bottom of the stairs after setting all of your stuff up in the bedroom.",
@@ -46,7 +53,7 @@ void point1() {
     cout<<decisionPoints[0][0]<<endl;
     cout<<decisionPoints[0][1]<<endl;
     userInput = stoi(readLine("Enter 0 or 1 for decision."));
-    if (userInput == 0) {
+    if (userInput == 1) {
         point2();
     } else {
         cout<<"You drive away and make it home safe."<<endl;
@@ -67,11 +74,46 @@ void point2() {
 }
 
 void point3a() {
-
+    int userInput;
+    cout<<storyPoints[2]<<endl<<endl;
+    cout<<decisionPoints[2][0]<<endl;
+    cout<<decisionPoints[2][1]<<endl;
+    userInput = stoi(readLine("Enter 0 or 1 for decision."));
+    if (userInput == 0) {
+        point4a();
+    } else {
+        cout<<"You enter the bathroom, and before you have time to process what's happening, your neck snaps."<<endl;
+    }
 }
 
 void point3b() {
+    int userInput;
+    cout<<storyPoints[3]<<endl<<endl;
+    cout<<decisionPoints[3][0]<<endl;
+    cout<<decisionPoints[3][1]<<endl;
+    userInput = stoi(readLine("Enter 0 or 1 for decision."));
+    if (userInput == 0) {
+        cout<<"There's endless fog in the backyard, no fences, no nothing. You try to go back the house, there's no house anymore. There's nothing but endless grass and fog, and after a week or so you die.";
+    } else {
+        point4b();
+    }
+}
 
+void point4a() {
+    int userInput;
+    cout<<storyPoints[4]<<endl<<endl;
+    cout<<decisionPoints[4][0]<<endl;
+    cout<<decisionPoints[4][1]<<endl;
+    userInput = stoi(readLine("Enter 0 or 1 for decision."));
+    if (userInput == 0) {
+        //guh
+    } else {
+        //guh2
+    }
+}
+
+void point4b() {
+    
 }
 
 int main() {
