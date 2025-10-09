@@ -37,8 +37,8 @@ string decisionPoints[8][2] = {
     "You go and face the problem in the bathroom"},
     {"Do you go to the backyard to further investigate?",
     "Or, do you seek shelter in the basement?"},
-    {"You open the door to confront whatever is coming your way. It’s a tall humanoid creature that looks like the woman that called you to the house. You freeze in terror, but it stands there frozen as well, just staring into your soul. You try to move, but you can’t. You drift out of consciousness, never to return.",
-    "You stay barricaded in the room, moving a dresser in front of the only door that leads out of the room. You take out your phone to try and call the police, but your phone is dead. The footsteps get louder and it sounds like there’s running coming from the hallway. It gets to the door, and starts banging and screeching on the door. There’s no way out. There’s no way out. There’s no way out. There’s no way out. There’s no way out. There’s no way out. You go insane. It breaks into the room, and somehow, it becomes you."},
+    {"You open the door to confront whatever is coming your way.",
+    "You stay barricaded in the room."},
     {"Open the door",
     "Or, do you run back upstairs in hopes of surviving"},
     {"You choose to fight the skinwalker.", 
@@ -106,9 +106,9 @@ void point4a() {
     cout<<decisionPoints[4][1]<<endl;
     userInput = stoi(readLine("Enter 0 or 1 for decision."));
     if (userInput == 0) {
-        //guh
+        cout<<"It’s a tall humanoid creature that looks like the woman that called you to the house. You freeze in terror, but it stands there frozen as well, just staring into your soul. You try to move, but you can’t. You drift out of consciousness, never to return."<<endl;
     } else {
-        //guh2
+        cout<<"You move a dresser in front of the only door that leads out of the room. You take out your phone to try and call the police, but your phone is dead. The footsteps get louder and it sounds like there’s running coming from the hallway. It gets to the door, and starts banging and screeching on the door. There’s no way out. There’s no way out. There’s no way out. There’s no way out. There’s no way out. There’s no way out. You go insane. It breaks into the room, and somehow, it becomes you."<<endl;
     }
 }
 
