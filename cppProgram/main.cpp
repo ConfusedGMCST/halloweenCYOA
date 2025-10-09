@@ -3,8 +3,12 @@ using namespace std;
 
 string readLine(string input) {
     string uInput;
-    cout<<input<<endl;
-    getline(cin, uInput); //I use getLine here, so all the places where getLine was required I just used this function!!
+    cout << input << endl;
+    getline(cin, uInput);
+    while (uInput.empty()) {
+        getline(cin, uInput);
+    }
+
     return uInput;
 }
 
@@ -14,6 +18,8 @@ void point3a();
 void point3b();
 void point4a();
 void point4b();
+void point5a();
+void point5b();
 
 string storyPoints[] = {
     "You go ghost hunting and end up at a house where a lady reported her cat was acting weird.",
@@ -135,7 +141,7 @@ void point5a() {
     if (userInput == 0) {
         cout<<"Amidst epic battle, you almost slay the beast, but ultimately fail because your body gave out. Better luck next time, OH WAIT! THERE ISN'T A NEXT TIME!"<<endl;
     } else {
-        cout<<"Your body tries to squeeze every last ounce of energy to sprint as fast as you can. However, it is to no avail. And you end up tripping on a silly pebble and the skinwalker catches up. You snotknocker."
+        cout<<"Your body tries to squeeze every last ounce of energy to sprint as fast as you can. However, it is to no avail. And you end up tripping on a silly pebble and the skinwalker catches up. You snotknocker."<<endl;
     }
 
 }
