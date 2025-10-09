@@ -93,8 +93,9 @@ void point3b() {
     cout<<decisionPoints[3][1]<<endl;
     userInput = stoi(readLine("Enter 0 or 1 for decision."));
     if (userInput == 0) {
-        cout<<"There's endless fog in the backyard, no fences, no nothing. You try to go back the house, there's no house anymore. There's nothing but endless grass and fog, and after a week or so you die.";
+        cout<<"There's endless fog in the backyard, no fences, no nothing. You try to go back the house, there's no house anymore. There's nothing but endless grass and fog, and after a week or so you die."<<endl;
     } else {
+        cout<<"yuh"<<endl;
         point4b();
     }
 }
@@ -113,7 +114,43 @@ void point4a() {
 }
 
 void point4b() {
-    
+    int userInput;
+    cout<<storyPoints[5]<<endl<<endl;
+    cout<<decisionPoints[5][0]<<endl;
+    cout<<decisionPoints[5][1]<<endl;
+    userInput = stoi(readLine("Enter 0 or 1 for decision."));
+    if (userInput == 0) {
+        point5a();
+    } else {
+        point5b();
+    }
+}
+
+void point5a() {
+    int userInput;
+    cout<<storyPoints[6]<<endl<<endl;
+    cout<<decisionPoints[6][0]<<endl;
+    cout<<decisionPoints[6][1]<<endl;    
+    userInput = stoi(readLine("Enter 0 or 1 for decision."));
+    if (userInput == 0) {
+        cout<<"Amidst epic battle, you almost slay the beast, but ultimately fail because your body gave out. Better luck next time, OH WAIT! THERE ISN'T A NEXT TIME!"<<endl;
+    } else {
+        cout<<"Your body tries to squeeze every last ounce of energy to sprint as fast as you can. However, it is to no avail. And you end up tripping on a silly pebble and the skinwalker catches up. You snotknocker."
+    }
+
+}
+
+void point5b() {
+    int userInput;
+    cout<<storyPoints[7]<<endl<<endl;
+    cout<<decisionPoints[7][0]<<endl;
+    cout<<decisionPoints[7][1]<<endl;    
+    userInput = stoi(readLine("Enter 0 or 1 for decision."));
+    if (userInput == 0) {
+        cout<<storyPoints[8]<<endl<<endl;
+    } else {
+        cout<<storyPoints[9]<<endl<<endl;
+    }
 }
 
 int main() {
