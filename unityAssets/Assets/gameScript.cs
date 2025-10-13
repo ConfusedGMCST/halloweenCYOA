@@ -8,6 +8,7 @@ using System;
 
 public class gameScript : MonoBehaviour
 {
+    public GameObject bkgObj;
     public RawImage bkg;
     public Texture[] backgrounds;
     int currentBkg = 0;
@@ -15,6 +16,7 @@ public class gameScript : MonoBehaviour
     public float dialogueTime; //0.038 for good speed
     public GameObject uiHolder;
     public TextMeshProUGUI deathText;
+    public GameObject deathObject;
 
     string[] storyPoints = {
         "You go ghost hunting and end up at a house where a lady reported her cat was acting weird.",
@@ -58,15 +60,16 @@ public class gameScript : MonoBehaviour
         "You find yourself back in the same basement, but this time, the electricity is back! YAY! :D HOWEVER, you still hear that creepy grandma laughing. This time, you can’t help yourself, and you go check out what is going on. As soon as you walk through the door, you are met with a 4’11 granny who is sowing on her armchair. You ask her how to get out, and then you are taken by the neck and then you’re thrown into your grave. You must really suck at these stories."
     };
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         StartCoroutine(StartSequence(0));
-        deathText.enabled = false;
+        deathObject.SetActive(false);
     }
 
     IEnumerator StartSequence(int scene)
     {
+        choiceA.text = "";
+        choiceB.text = "";
         yield return StartCoroutine(textDisplay(storyPoints[scene], mainTextBox));
         yield return StartCoroutine(textDisplay(decisionPoints[scene, 0], choiceA));
         StartCoroutine(textDisplay(decisionPoints[scene, 1], choiceB));
@@ -74,13 +77,38 @@ public class gameScript : MonoBehaviour
 
     public void decisionA()
     {
-        switch(currentBkg)
+        switch (currentBkg)
         {
             case 0:
-                //loser ending
+                deathFunction(0, false);
+                break;
+            case 1:
+                currentBkg = 2;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 2:
+                currentBkg = 4;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 3:
+                deathFunction(2, false);
+                break;
+            case 4:
+                deathFunction(3, false);
+                break;
+            case 5:
+                currentBkg = 6;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 6:
+                deathFunction(5, false);
+                break;
+            case 7:
+                currentBkg = 8;
+                deathFunction(7, true);
                 break;
             default:
-                Debug.Log("Decision A chosen, but no valid decision B");
+                Debug.Log("Decision A chosen, but no valid decision A");
                 break;
         }
     }
@@ -90,13 +118,49 @@ public class gameScript : MonoBehaviour
         switch (currentBkg)
         {
             case 0:
-                //you go inside, next scene
-                currentBkg++;
+                currentBkg = 1;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 1:
+                currentBkg = 3;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 2:
+                deathFunction(1, false);
+                break;
+            case 3:
+                currentBkg = 5;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 4:
+                deathFunction(4, false);
+                break;
+            case 5:
+                currentBkg = 7;
+                StartCoroutine(StartSequence(currentBkg));
+                break;
+            case 6:
+                deathFunction(6, false);
+                break;
+            case 7:
+                deathFunction(8, false);
                 break;
             default:
                 Debug.Log("Decision B chosen, but no valid decision B");
                 break;
         }
+    }
+
+
+    void deathFunction(int deathMessage, bool background)
+    {
+        deathObject.SetActive(true);
+        uiHolder.SetActive(false);
+        if (!background)
+        {
+            bkgObj.SetActive(false);
+        }
+        StartCoroutine(textDisplay(endingTexts[deathMessage], deathText));
     }
 
     IEnumerator textDisplay(string curString, TextMeshProUGUI inText)
@@ -109,7 +173,6 @@ public class gameScript : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void FixedUpdate()
     {
         bkg.texture = backgrounds[currentBkg];
