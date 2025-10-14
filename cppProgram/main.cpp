@@ -1,3 +1,6 @@
+//Christian Haase & Younes Bakir, 10/13/24, Halloween CYOA Project
+//Extra was a unity game I made for it (peak)
+
 #include <iostream>
 using namespace std;
 
@@ -12,6 +15,7 @@ string readLine(string input) {
     return uInput;
 }
 
+//initialize the functions because they're semi-recursive or smth idk
 void point1();
 void point2();
 void point3a();
@@ -106,6 +110,7 @@ string storyPoints[] = {
     "You find yourself back in the same basement, but this time, the electricity is back! YAY! :D HOWEVER, you still hear that creepy grandma laughing. This time, you can’t help yourself, and you go check out what is going on. As soon as you walk through the door, you are met with a 4’11 granny who is sowing on her armchair. You ask her how to get out, and then you are taken by the neck and then you’re thrown into your grave. You must really suck at these stories."
 };
 
+//funny little 2d array for the decisions
 string decisionPoints[8][2] = {
     {"If you go back in the car, the story ends and you get called a loser",
     "If you go inside, you will go set up your things in the upstairs bedroom"},
@@ -125,6 +130,7 @@ string decisionPoints[8][2] = {
     "Or, do you go back into the basement"}
 };
 
+//instead of doing a bunch of bum nested if statements we used functions so it would look less ugly and be more organized
 void point1() {
     int userInput;
     cout<<storyPoints[0]<<endl<<endl;
@@ -231,6 +237,7 @@ void point5b() {
     }
 }
 
+//all I need to do is call the first function because it leads to the rest.
 int main() {
     point1();
     return 0;
