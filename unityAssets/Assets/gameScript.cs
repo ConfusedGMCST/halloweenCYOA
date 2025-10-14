@@ -17,6 +17,7 @@ public class gameScript : MonoBehaviour
     public GameObject uiHolder;
     public TextMeshProUGUI deathText;
     public GameObject deathObject;
+    bool textDisplayRunning = false;
 
     string[] storyPoints = {
         "You go ghost hunting and end up at a house where a lady reported her cat was acting weird.",
@@ -68,86 +69,94 @@ public class gameScript : MonoBehaviour
 
     IEnumerator StartSequence(int scene)
     {
+        textDisplayRunning = true;
         choiceA.text = "";
         choiceB.text = "";
         yield return StartCoroutine(textDisplay(storyPoints[scene], mainTextBox));
         yield return StartCoroutine(textDisplay(decisionPoints[scene, 0], choiceA));
         StartCoroutine(textDisplay(decisionPoints[scene, 1], choiceB));
+        textDisplayRunning = false;
     }
 
     public void decisionA()
     {
-        switch (currentBkg)
+        if (!textDisplayRunning)
         {
-            case 0:
-                deathFunction(0, false);
-                break;
-            case 1:
-                currentBkg = 2;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 2:
-                currentBkg = 4;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 3:
-                deathFunction(2, false);
-                break;
-            case 4:
-                deathFunction(3, false);
-                break;
-            case 5:
-                currentBkg = 6;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 6:
-                deathFunction(5, false);
-                break;
-            case 7:
-                currentBkg = 8;
-                deathFunction(7, true);
-                break;
-            default:
-                Debug.Log("Decision A chosen, but no valid decision A");
-                break;
+            switch (currentBkg)
+            {
+                case 0:
+                    deathFunction(0, false);
+                    break;
+                case 1:
+                    currentBkg = 2;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 2:
+                    currentBkg = 4;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 3:
+                    deathFunction(2, false);
+                    break;
+                case 4:
+                    deathFunction(3, false);
+                    break;
+                case 5:
+                    currentBkg = 6;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 6:
+                    deathFunction(5, false);
+                    break;
+                case 7:
+                    currentBkg = 8;
+                    deathFunction(7, true);
+                    break;
+                default:
+                    Debug.Log("Decision A chosen, but no valid decision A");
+                    break;
+            }
         }
     }
 
     public void decisionB()
     {
-        switch (currentBkg)
+        if (!textDisplayRunning)
         {
-            case 0:
-                currentBkg = 1;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 1:
-                currentBkg = 3;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 2:
-                deathFunction(1, false);
-                break;
-            case 3:
-                currentBkg = 5;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 4:
-                deathFunction(4, false);
-                break;
-            case 5:
-                currentBkg = 7;
-                StartCoroutine(StartSequence(currentBkg));
-                break;
-            case 6:
-                deathFunction(6, false);
-                break;
-            case 7:
-                deathFunction(8, false);
-                break;
-            default:
-                Debug.Log("Decision B chosen, but no valid decision B");
-                break;
+            switch (currentBkg)
+            {
+                case 0:
+                    currentBkg = 1;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 1:
+                    currentBkg = 3;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 2:
+                    deathFunction(1, false);
+                    break;
+                case 3:
+                    currentBkg = 5;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 4:
+                    deathFunction(4, false);
+                    break;
+                case 5:
+                    currentBkg = 7;
+                    StartCoroutine(StartSequence(currentBkg));
+                    break;
+                case 6:
+                    deathFunction(6, false);
+                    break;
+                case 7:
+                    deathFunction(8, false);
+                    break;
+                default:
+                    Debug.Log("Decision B chosen, but no valid decision B");
+                    break;
+            }
         }
     }
 
